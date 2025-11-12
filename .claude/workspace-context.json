@@ -1,0 +1,75 @@
+{
+  "projectInfo": {
+    "name": "ai-test-platform",
+    "version": "1.0.0",
+    "description": "Claude Code 驱动的 AI 自动化测试平台",
+    "scripts": [
+      "start",
+      "start:ui",
+      "dev",
+      "test",
+      "test:watch",
+      "test:coverage",
+      "lint",
+      "lint:fix",
+      "format",
+      "format:check",
+      "cli",
+      "setup",
+      "docker:build",
+      "docker:run",
+      "docker:stop",
+      "docker:logs"
+    ]
+  },
+  "codeStructure": {
+    "sourceFiles": [
+      "src\\config\\index.js",
+      "src\\core\\mcp\\clients\\database-client.js",
+      "src\\core\\mcp\\clients\\filesystem-client.js",
+      "src\\core\\mcp\\manager.js",
+      "src\\core\\memory\\store.js",
+      "src\\core\\platform.js",
+      "src\\core\\runtime\\scheduler.js",
+      "src\\core\\skills\\registry.js",
+      "src\\core\\subagents\\agents\\report-generator.js",
+      "src\\core\\subagents\\agents\\result-analyzer.js",
+      "src\\core\\subagents\\agents\\test-executor.js",
+      "src\\core\\subagents\\manager.js",
+      "src\\core\\workspace\\context.js",
+      "src\\index.js",
+      "src\\main.js",
+      "src\\utils\\config-validator.js",
+      "src\\utils\\env.js",
+      "src\\utils\\index.js",
+      "src\\utils\\logger.js"
+    ],
+    "testFiles": [
+      "tests\\config-validator.test.js",
+      "tests\\database-client.test.js",
+      "tests\\filesystem-client.test.js",
+      "tests\\utils.test.js"
+    ],
+    "directories": [
+      "src",
+      "tests",
+      "config",
+      "data"
+    ]
+  },
+  "dependencies": {
+    "production": [
+      "commander",
+      "dotenv",
+      "express",
+      "sqlite3",
+      "ws"
+    ],
+    "development": [
+      "eslint",
+      "prettier",
+      "jest"
+    ]
+  },
+  "testMetadata": {}
+}

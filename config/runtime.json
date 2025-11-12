@@ -1,0 +1,27 @@
+{
+  "scheduler": {
+    "type": "task-queue",
+    "concurrency": 5,
+    "priority": true,
+    "retryPolicy": {
+      "maxAttempts": 3,
+      "backoff": "exponential",
+      "initialDelay": 1000
+    }
+  },
+  "taskQueue": {
+    "maxSize": 1000,
+    "persistence": true,
+    "persistPath": "data/queue"
+  },
+  "monitoring": {
+    "enabled": true,
+    "metrics": ["taskCount", "successRate", "avgDuration"],
+    "interval": 60000
+  },
+  "workers": {
+    "min": 1,
+    "max": 10,
+    "idleTimeout": 300000
+  }
+}

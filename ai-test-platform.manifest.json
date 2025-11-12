@@ -1,0 +1,48 @@
+{
+  "name": "ai-test-platform",
+  "version": "1.0.0",
+  "description": "Claude Code 驱动的 AI 自动化测试平台",
+  "type": "testing-platform",
+  "components": {
+    "mcp": {
+      "enabled": true,
+      "servers": ["filesystem", "database"],
+      "config": "config/mcp.json"
+    },
+    "skills": {
+      "enabled": true,
+      "directory": "skills",
+      "registry": "skills/registry.json"
+    },
+    "subagents": {
+      "enabled": true,
+      "directory": "subagents",
+      "agents": ["test-executor", "report-generator", "result-analyzer"]
+    },
+    "memory": {
+      "enabled": true,
+      "provider": "local-storage",
+      "config": "config/memory.json"
+    },
+    "workspace": {
+      "enabled": true,
+      "contextFile": ".claude/workspace-context.json"
+    },
+    "runtime": {
+      "enabled": true,
+      "scheduler": "task-queue",
+      "config": "config/runtime.json"
+    },
+    "ui": {
+      "enabled": true,
+      "type": "web",
+      "entry": "ui/index.html"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "express": "^4.18.0",
+    "sqlite3": "^5.1.0",
+    "ws": "^8.14.0"
+  }
+}

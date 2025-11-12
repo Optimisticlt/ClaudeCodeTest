@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # AI 测试平台服务
+  ai-test-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-test-platform
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - LOG_LEVEL=info
+      - PORT=3000
+      - MAX_CONCURRENT=5
+      - TIMEOUT=300000
+      - RETRY_ATTEMPTS=3
+    volumes:
+      # 持久化数据
+      - ./data:/app/data
+      - ./logs:/app/logs
+      # 配置文件
+      - ./config:/app/config:ro
+    networks:
+      - ai-test-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "com.ai-test-platform.description=AI 自动化测试平台"
+      - "com.ai-test-platform.version=1.0.0"
+
+networks:
+  ai-test-network:
+    driver: bridge
+
+volumes:
+  data:
+  logs:

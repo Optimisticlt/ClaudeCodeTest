@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "node",
+      "args": ["src/core/mcp/servers/filesystem-server.js"],
+      "description": "文件系统访问 MCP 服务器",
+      "capabilities": ["read", "write", "list", "delete"],
+      "config": {
+        "allowedPaths": [
+          "data/test-cases",
+          "data/test-results",
+          "data/reports"
+        ],
+        "maxFileSize": 10485760
+      }
+    },
+    "database": {
+      "command": "node",
+      "args": ["src/core/mcp/servers/database-server.js"],
+      "description": "数据库访问 MCP 服务器",
+      "capabilities": ["query", "insert", "update", "delete"],
+      "config": {
+        "type": "sqlite",
+        "path": "data/platform.db",
+        "tables": ["test_cases", "test_results", "test_history"]
+      }
+    }
+  }
+}

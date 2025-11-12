@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "language": "zh-CN",
+  "commands": {
+    "enabled": true,
+    "directory": ".claude/commands"
+  },
+  "hooks": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "storage": {
+    "type": "local",
+    "path": "data/memory",
+    "maxSize": 104857600,
+    "compression": true
+  },
+  "retention": {
+    "testResults": 30,
+    "testContext": 90,
+    "userPreferences": 365
+  },
+  "indexing": {
+    "enabled": true,
+    "fields": ["testId", "timestamp", "status", "tags"]
+  },
+  "cache": {
+    "enabled": true,
+    "ttl": 3600,
+    "maxItems": 1000
+  }
+}

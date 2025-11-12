@@ -1,0 +1,56 @@
+{
+  "platform": {
+    "name": "AI 自动化测试平台",
+    "version": "1.0.0",
+    "language": "zh-CN",
+    "mode": "development"
+  },
+  "paths": {
+    "testCases": "data/test-cases",
+    "testResults": "data/test-results",
+    "reports": "data/reports",
+    "memory": "data/memory",
+    "logs": "logs"
+  },
+  "execution": {
+    "maxConcurrent": 5,
+    "timeout": 300000,
+    "retryAttempts": 3,
+    "retryDelay": 5000
+  },
+  "reporting": {
+    "formats": ["html", "json", "markdown"],
+    "autoGenerate": true,
+    "includeScreenshots": true
+  },
+  "ai": {
+    "model": "claude-sonnet-4-5",
+    "temperature": 0.7,
+    "maxTokens": 4096
+  },
+  "languages": {
+    "autoDetect": true,
+    "supported": ["javascript", "typescript", "python", "java", "go"],
+    "frameworks": {
+      "javascript": ["jest", "mocha"],
+      "typescript": ["jest", "mocha"],
+      "python": ["pytest", "unittest"],
+      "java": ["junit", "testng"],
+      "go": ["go-test"]
+    },
+    "buildTools": {
+      "javascript": ["npm", "yarn"],
+      "typescript": ["npm", "yarn"],
+      "python": ["pip", "poetry"],
+      "java": ["maven", "gradle"],
+      "go": ["go"]
+    },
+    "defaultFrameworks": {
+      "javascript": "jest",
+      "typescript": "jest",
+      "python": "pytest",
+      "java": "junit",
+      "go": "go-test"
+    }
+  }
+}

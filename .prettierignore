@@ -1,0 +1,14 @@
+# 依赖
+node_modules/
+
+# 构建输出
+dist/
+build/
+
+# 日志
+*.log
+
+# 其他
+.git/
+.vscode/
+coverage/

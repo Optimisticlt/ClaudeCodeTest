@@ -1,0 +1,46 @@
+{
+  "skills": [
+    {
+      "id": "test-case-generator",
+      "name": "测试用例生成器",
+      "description": "基于代码分析自动生成测试用例",
+      "version": "1.0.0",
+      "entry": "test-case-generator.js",
+      "capabilities": [
+        "analyze-code",
+        "generate-unit-tests",
+        "generate-integration-tests",
+        "generate-e2e-tests"
+      ],
+      "config": {
+        "maxCasesPerFunction": 10,
+        "includeEdgeCases": true,
+        "coverageTarget": 80
+      }
+    },
+    {
+      "id": "test-data-generator",
+      "name": "测试数据生成器",
+      "description": "生成各种类型的测试数据",
+      "version": "1.0.0",
+      "entry": "test-data-generator.js",
+      "capabilities": [
+        "generate-mock-data",
+        "generate-fixtures",
+        "generate-random-data"
+      ]
+    },
+    {
+      "id": "assertion-builder",
+      "name": "断言构建器",
+      "description": "智能构建测试断言",
+      "version": "1.0.0",
+      "entry": "assertion-builder.js",
+      "capabilities": [
+        "build-assertions",
+        "suggest-assertions",
+        "validate-assertions"
+      ]
+    }
+  ]
+}
