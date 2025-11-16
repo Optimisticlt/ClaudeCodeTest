@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 自动化测试平台</title>
+  <title>Web 黑盒自动化测试平台</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>🤖 AI 自动化测试平台</h1>
-      <p class="subtitle">Claude Code 驱动的智能测试系统</p>
+      <h1>🌐 Web 黑盒自动化测试平台</h1>
+      <p class="subtitle">Claude Code 驱动 · Playwright 自动化</p>
     </header>
 
     <nav class="tabs">
       <button class="tab active" data-tab="dashboard">仪表板</button>
       <button class="tab" data-tab="tests">测试管理</button>
+      <button class="tab" data-tab="testcases">测试用例</button>
       <button class="tab" data-tab="reports">测试报告</button>
       <button class="tab" data-tab="settings">设置</button>
     </nav>
@@ -64,16 +65,38 @@
       </div>
 
       <div class="section">
-        <h2>快速操作</h2>
-        <div class="actions">
-          <button class="btn btn-primary" onclick="generateTests()">
-            生成测试用例
+        <h2>Web 项目测试</h2>
+        <div class="form-group">
+          <label for="project-input">输入项目 URL 或本地路径:</label>
+          <div style="display: flex; gap: 10px;">
+            <input
+              type="text"
+              id="project-input"
+              placeholder="例如: https://example.com 或 C:\path\to\project"
+              style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px;"
+            >
+            <button class="btn btn-primary" onclick="analyzeProject()">
+              🔍 解析项目
+            </button>
+          </div>
+        </div>
+
+        <div id="analysis-result" style="margin-top: 20px; display: none;">
+          <h3>项目分析结果</h3>
+          <div id="analysis-summary" class="stats-grid" style="margin: 15px 0;">
+            <!-- 动态生成分析摘要 -->
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top: 20px;">
+          <button class="btn btn-primary" id="btn-generate" onclick="generateTests()" disabled>
+            📝 生成测试用例
           </button>
-          <button class="btn btn-success" onclick="runTests()">
-            运行测试
+          <button class="btn btn-success" id="btn-run" onclick="runTests()" disabled>
+            ▶️ 运行测试
           </button>
           <button class="btn btn-info" onclick="viewReports()">
-            查看报告
+            📊 查看报告
           </button>
         </div>
       </div>
@@ -82,13 +105,132 @@
     <!-- 测试管理 -->
     <div id="tests" class="tab-content">
       <div class="section">
-        <h2>测试用例</h2>
-        <div class="toolbar">
-          <button class="btn btn-primary" onclick="createTest()">新建测试</button>
-          <button class="btn" onclick="refreshTests()">刷新</button>
+        <h2>测试用例管理</h2>
+
+        <div class="toolbar" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="showTestCaseEditor()">
+            ➕ 新建自定义测试
+          </button>
+          <button class="btn btn-info" onclick="showTemplateSelector()">
+            📋 从模板创建
+          </button>
+          <button class="btn" onclick="exportTestCases()">
+            📤 导出测试用例
+          </button>
+          <button class="btn" onclick="importTestCases()">
+            📥 导入测试用例
+          </button>
+          <button class="btn" onclick="refreshTestCases()">
+            🔄 刷新
+          </button>
         </div>
-        <div id="test-list" class="test-list">
-          <!-- 测试列表将通过 JavaScript 动态加载 -->
+
+        <!-- 测试用例统计 -->
+        <div id="test-stats" class="stats-grid" style="margin-bottom: 20px;">
+          <div class="stat-card">
+            <h3>总计</h3>
+            <p class="stat-value" id="stat-total">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>自动生成</h3>
+            <p class="stat-value" id="stat-auto">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>自定义</h3>
+            <p class="stat-value" id="stat-custom">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>高优先级</h3>
+            <p class="stat-value" id="stat-high">0</p>
+          </div>
+        </div>
+
+        <!-- 过滤器 -->
+        <div style="margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <select id="filter-category" onchange="filterTestCases()">
+            <option value="all">所有类别</option>
+            <option value="functional">功能测试</option>
+            <option value="validation">验证测试</option>
+            <option value="boundary">边界测试</option>
+            <option value="security">安全测试</option>
+            <option value="performance">性能测试</option>
+          </select>
+
+          <select id="filter-priority" onchange="filterTestCases()">
+            <option value="all">所有优先级</option>
+            <option value="high">高</option>
+            <option value="medium">中</option>
+            <option value="low">低</option>
+          </select>
+
+          <select id="filter-source" onchange="filterTestCases()">
+            <option value="all">所有来源</option>
+            <option value="auto">自动生成</option>
+            <option value="custom">自定义</option>
+            <option value="template">模板</option>
+          </select>
+        </div>
+
+        <!-- 测试用例列表 -->
+        <div id="test-case-list" style="max-height: 500px; overflow-y: auto;">
+          <!-- 动态加载 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 测试用例 -->
+    <div id="testcases" class="tab-content">
+      <div class="section">
+        <h2>生成的测试用例</h2>
+
+        <!-- 过滤和搜索 -->
+        <div style="margin-bottom: 20px; display: flex; gap: 15px; align-items: center;">
+          <div>
+            <label>类别:</label>
+            <select id="filter-category" onchange="loadTestCases()">
+              <option value="">全部</option>
+              <option value="functional">功能测试</option>
+              <option value="validation">验证测试</option>
+              <option value="security">安全测试</option>
+              <option value="workflow">业务流程</option>
+              <option value="performance">性能测试</option>
+              <option value="exception">异常测试</option>
+            </select>
+          </div>
+
+          <div>
+            <label>优先级:</label>
+            <select id="filter-priority" onchange="loadTestCases()">
+              <option value="">全部</option>
+              <option value="high">高</option>
+              <option value="medium">中</option>
+              <option value="low">低</option>
+            </select>
+          </div>
+
+          <div>
+            <label>来源:</label>
+            <select id="filter-source" onchange="loadTestCases()">
+              <option value="">全部</option>
+              <option value="auto">自动生成</option>
+              <option value="custom">自定义</option>
+            </select>
+          </div>
+
+          <div style="flex-grow: 1;">
+            <input type="text" id="search-testcase" placeholder="搜索测试用例..."
+              style="width: 100%;" onkeyup="loadTestCases()">
+          </div>
+        </div>
+
+        <!-- 测试用例统计 -->
+        <div id="testcase-stats" style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+          <!-- 统计信息将动态加载 -->
+        </div>
+
+        <!-- 测试用例列表 -->
+        <div id="testcases-list">
+          <p style="color: #999; text-align: center; padding: 40px;">请先解析项目并生成测试用例</p>
         </div>
       </div>
     </div>
@@ -106,19 +248,38 @@
     <!-- 设置 -->
     <div id="settings" class="tab-content">
       <div class="section">
-        <h2>平台配置</h2>
+        <h2>测试配置</h2>
         <form id="settings-form">
           <div class="form-group">
-            <label>最大并发数:</label>
-            <input type="number" id="max-concurrent" value="5" min="1" max="10">
+            <label>浏览器类型:</label>
+            <select id="browser-type">
+              <option value="chromium">Chromium (Chrome/Edge)</option>
+              <option value="firefox">Firefox</option>
+              <option value="webkit">WebKit (Safari)</option>
+            </select>
           </div>
           <div class="form-group">
-            <label>超时时间 (ms):</label>
-            <input type="number" id="timeout" value="300000" min="1000">
+            <label>
+              <input type="checkbox" id="headless" checked>
+              无头模式 (Headless)
+            </label>
           </div>
           <div class="form-group">
-            <label>重试次数:</label>
-            <input type="number" id="retry-attempts" value="3" min="0" max="5">
+            <label>最大爬取深度:</label>
+            <input type="number" id="max-depth" value="3" min="1" max="10">
+          </div>
+          <div class="form-group">
+            <label>最大页面数:</label>
+            <input type="number" id="max-pages" value="50" min="1" max="200">
+          </div>
+          <div class="form-group">
+            <label>请求超时 (ms):</label>
+            <input type="number" id="timeout" value="30000" min="1000">
+          </div>
+          <div class="form-group">
+            <label>慢速模式延迟 (ms):</label>
+            <input type="number" id="slow-mo" value="0" min="0" max="5000">
+            <small>设置大于 0 可以看到浏览器操作过程</small>
           </div>
           <button type="submit" class="btn btn-primary">保存设置</button>
         </form>
@@ -126,6 +287,83 @@
     </div>
   </div>
 
+  <!-- 测试用例编辑器模态框 -->
+  <div id="test-case-editor-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; overflow-y: auto;">
+    <div style="max-width: 800px; margin: 50px auto; background: white; border-radius: 8px; padding: 30px;">
+      <h2 id="editor-title">新建测试用例</h2>
+
+      <div class="form-group">
+        <label>测试用例 ID:</label>
+        <input type="text" id="edit-test-id" placeholder="自动生成" readonly style="background: #f5f5f5;">
+      </div>
+
+      <div class="form-group">
+        <label>描述 *:</label>
+        <input type="text" id="edit-test-description" placeholder="例如: 测试登录功能" required>
+      </div>
+
+      <div style="display: flex; gap: 15px;">
+        <div class="form-group" style="flex: 1;">
+          <label>优先级:</label>
+          <select id="edit-test-priority">
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="flex: 1;">
+          <label>类别:</label>
+          <select id="edit-test-category">
+            <option value="functional">功能测试</option>
+            <option value="validation">验证测试</option>
+            <option value="boundary">边界测试</option>
+            <option value="security">安全测试</option>
+            <option value="performance">性能测试</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>测试步骤 (JSON 格式):</label>
+        <textarea id="edit-test-steps" rows="10" style="font-family: monospace; width: 100%; padding: 10px;" placeholder='[
+  {"action": "navigate", "url": "https://example.com"},
+  {"action": "fill", "selector": "#username", "value": "test@example.com"},
+  {"action": "click", "selector": "button[type=submit]"}
+]'></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>断言 (JSON 格式，可选):</label>
+        <textarea id="edit-test-assertions" rows="5" style="font-family: monospace; width: 100%; padding: 10px;" placeholder='[
+  {"type": "url-change", "description": "URL 应该改变"},
+  {"type": "no-errors", "description": "不应该有错误"}
+]'></textarea>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button class="btn btn-primary" onclick="saveTestCase()">保存</button>
+        <button class="btn" onclick="closeTestCaseEditor()">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模板选择器模态框 -->
+  <div id="template-selector-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; overflow-y: auto;">
+    <div style="max-width: 900px; margin: 50px auto; background: white; border-radius: 8px; padding: 30px;">
+      <h2>选择测试模板</h2>
+
+      <div id="template-categories" style="margin: 20px 0;">
+        <!-- 动态加载模板分类 -->
+      </div>
+
+      <div style="margin-top: 20px;">
+        <button class="btn" onclick="closeTemplateSelector()">关闭</button>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
+  <script src="test-case-manager-ui.js"></script>
 </body>
 </html>

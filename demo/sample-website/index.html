@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>示例网站 - 首页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    header {
+      background: #007bff;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav {
+      background: #0056b3;
+      padding: 0.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .section {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .form-group {
+      margin: 1rem 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.875rem;
+      display: none;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>示例网站</h1>
+    <p>用于 Web 自动化测试的演示页面</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="about.html">关于我们</a></li>
+      <li><a href="contact.html">联系方式</a></li>
+      <li><a href="products.html">产品列表</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="section">
+      <h2>欢迎使用示例网站</h2>
+      <p>这是一个用于测试 Web 黑盒自动化测试平台的示例网站。</p>
+      <p>本网站包含多个页面和表单，可以用来生成和执行各种测试用例。</p>
+    </div>
+
+    <div class="section">
+      <h2>用户登录</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">用户名 *</label>
+          <input type="text" id="username" name="username" required>
+          <span class="error" id="username-error">请输入用户名</span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">密码 *</label>
+          <input type="password" id="password" name="password" required>
+          <span class="error" id="password-error">请输入密码</span>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" name="remember"> 记住我
+          </label>
+        </div>
+
+        <button type="submit">登录</button>
+      </form>
+    </div>
+
+    <div class="section">
+      <h2>用户注册</h2>
+      <form id="register-form">
+        <div class="form-group">
+          <label for="reg-email">邮箱 *</label>
+          <input type="email" id="reg-email" name="email" required>
+          <span class="error" id="email-error">请输入有效的邮箱地址</span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-username">用户名 *</label>
+          <input type="text" id="reg-username" name="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">密码 *</label>
+          <input type="password" id="reg-password" name="password" required minlength="6">
+          <span class="error" id="reg-password-error">密码至少 6 位</span>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">手机号</label>
+          <input type="tel" id="phone" name="phone" placeholder="13800138000">
+        </div>
+
+        <div class="form-group">
+          <label for="age">年龄</label>
+          <input type="number" id="age" name="age" min="1" max="120">
+        </div>
+
+        <button type="submit">注册</button>
+      </form>
+    </div>
+
+    <div class="section">
+      <h2>快捷链接</h2>
+      <ul>
+        <li><a href="about.html">了解更多关于我们</a></li>
+        <li><a href="products.html">浏览产品目录</a></li>
+        <li><a href="contact.html">联系我们</a></li>
+        <li><a href="#top">返回顶部</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 示例网站. 保留所有权利.</p>
+  </footer>
+
+  <script>
+    // 登录表单验证
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      if (!username) {
+        document.getElementById('username-error').style.display = 'block';
+        return;
+      }
+
+      if (!password) {
+        document.getElementById('password-error').style.display = 'block';
+        return;
+      }
+
+      alert('登录成功！');
+    });
+
+    // 注册表单验证
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+
+      if (!email.includes('@')) {
+        document.getElementById('email-error').style.display = 'block';
+        return;
+      }
+
+      if (password.length < 6) {
+        document.getElementById('reg-password-error').style.display = 'block';
+        return;
+      }
+
+      alert('注册成功！');
+    });
+  </script>
+</body>
+</html>

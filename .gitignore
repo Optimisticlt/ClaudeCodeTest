@@ -31,3 +31,16 @@ coverage/
 # Claude Code (保留配置文件，但忽略可能的临时文件)
 .claude/tmp/
 .claude/*.log
+.claude/settings.local.json
+
+# 测试数据和临时文件
+data/reports/
+data/screenshots/
+data/videos/
+data/custom-test-cases.json
+test-case-data.json
+nul
+
+# 本地文档（可选，如果想提交请注释掉）
+# 自定义测试用例功能完成总结.md
+# 项目优化完成总结.md
