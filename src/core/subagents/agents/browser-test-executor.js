@@ -56,6 +56,91 @@ class BrowserTestExecutor {
     this.page = await this.context.newPage();
 
     console.log('  ✅ 浏览器已启动');
+
+    // 如果启用了认证，执行登录
+    await this.performLogin();
+  }
+
+  /**
+   * 执行登录（如果配置了认证）
+   */
+  async performLogin() {
+    const configManager = require('../../config-manager');
+
+    if (!configManager.isAuthEnabled()) {
+      return;
+    }
+
+    const authConfig = configManager.getAuthConfig();
+
+    try {
+      console.log('\n🔐 执行登录...');
+      console.log(`   登录 URL: ${authConfig.loginUrl}`);
+
+      // 导航到登录页面
+      await this.page.goto(authConfig.loginUrl, {
+        waitUntil: 'networkidle',
+        timeout: 30000,
+      });
+
+      // 填写用户名
+      await this.page.fill(authConfig.usernameSelector, authConfig.username);
+      console.log(`   ✓ 已输入用户名`);
+
+      // 填写密码
+      await this.page.fill(authConfig.passwordSelector, authConfig.password);
+      console.log(`   ✓ 已输入密码`);
+
+      // 点击提交按钮
+      await this.page.click(authConfig.submitSelector);
+      console.log(`   ✓ 已提交登录表单`);
+
+      // 等待登录成功
+      await this.waitForLoginSuccess(authConfig.successIndicator);
+
+      console.log('  ✅ 登录成功');
+
+    } catch (error) {
+      console.error('  ❌ 登录失败:', error.message);
+      throw new Error(`登录失败: ${error.message}`);
+    }
+  }
+
+  /**
+   * 等待登录成功
+   */
+  async waitForLoginSuccess(indicator) {
+    const { type, value } = indicator;
+
+    switch (type) {
+      case 'url':
+        // 等待 URL 包含指定值
+        await this.page.waitForURL((url) => url.toString().includes(value), {
+          timeout: 10000,
+        });
+        break;
+
+      case 'element':
+        // 等待指定元素出现
+        await this.page.waitForSelector(value, {
+          timeout: 10000,
+          state: 'visible',
+        });
+        break;
+
+      case 'text':
+        // 等待页面包含指定文本
+        await this.page.waitForFunction(
+          (text) => document.body.innerText.includes(text),
+          value,
+          { timeout: 10000 }
+        );
+        break;
+
+      default:
+        // 默认等待导航完成
+        await this.page.waitForLoadState('networkidle', { timeout: 10000 });
+    }
   }
 
   /**

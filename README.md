@@ -164,6 +164,23 @@ npm run dev
 
 平台启动后，访问 **http://localhost:3000** 查看 Web 界面。
 
+### 配置平台（可选）
+
+如果需要测试需要登录的网站或自定义配置：
+
+```bash
+# 1. 复制配置文件
+copy config.example.json config.json  # Windows
+cp config.example.json config.json    # Linux/Mac
+
+# 2. 编辑配置文件
+# 设置登录用户名、密码等
+
+# 3. 重启平台
+```
+
+详细配置说明请查看 **[CONFIG_GUIDE.md](CONFIG_GUIDE.md)**
+
 ### 5 分钟上手
 
 1. **启动平台**

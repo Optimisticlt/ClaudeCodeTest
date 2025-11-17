@@ -1,0 +1,52 @@
+{
+  "server": {
+    "port": 3000,
+    "host": "localhost"
+  },
+  "browser": {
+    "type": "chromium",
+    "headless": false,
+    "slowMo": 500,
+    "channel": null,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "crawler": {
+    "maxDepth": 3,
+    "maxPages": 50,
+    "timeout": 30000,
+    "followExternalLinks": false
+  },
+  "auth": {
+    "enabled": false,
+    "username": "",
+    "password": "",
+    "loginUrl": "",
+    "usernameSelector": "#username",
+    "passwordSelector": "#password",
+    "submitSelector": "button[type='submit']",
+    "successIndicator": {
+      "type": "url",
+      "value": "/dashboard"
+    }
+  },
+  "testExecution": {
+    "retryOnFailure": false,
+    "maxRetries": 1,
+    "delayBetweenTests": 0,
+    "screenshotOnFailure": true,
+    "videoRecording": true
+  },
+  "reporting": {
+    "formats": ["html", "json", "markdown"],
+    "outputDir": "data/reports",
+    "screenshotDir": "data/screenshots",
+    "videoDir": "data/videos"
+  },
+  "customTestCases": {
+    "dataFile": "data/custom-test-cases.json",
+    "autoMerge": true
+  }
+}
